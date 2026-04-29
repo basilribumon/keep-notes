@@ -1,0 +1,16 @@
+{
+  "notes": [
+    {
+      "title": "Test",
+      "content": "This is for testing notes",
+      "color": "bg-yellow-100",
+      "tags": [],
+      "isPinned": false,
+      "id": "z2eooRGdHlY",
+      "archived": false,
+      "createdAt": "2026-04-29T04:50:38.641Z",
+      "updatedAt": "2026-04-29T04:50:38.641Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,7 +1,20 @@
 export default function NoteCard({ note, onUpdate, onDelete, onEdit, isSelected, onToggleSelect }) {
-  const togglePin = (e) => { e.stopPropagation(); onUpdate(note.id, { isPinned: !note.isPinned }); };
-  const toggleArchive = (e) => { e.stopPropagation(); onUpdate(note.id, { isArchived: !note.isArchived }); };
-  const handleDelete = (e) => { e.stopPropagation(); onDelete(note.id); };
+  
+  const togglePin = (e) => { 
+    e.stopPropagation(); 
+    onUpdate(note.id, { isPinned: !note.isPinned }); 
+  };
+  
+  const toggleArchive = (e) => { 
+    e.stopPropagation(); 
+    // Updated to "archived" instead of "isArchived" to match db.json schema
+    onUpdate(note.id, { archived: !note.archived }); 
+  };
+  
+  const handleDelete = (e) => { 
+    e.stopPropagation(); 
+    onDelete(note.id); 
+  };
 
   return (
     <div 
@@ -30,7 +43,8 @@ export default function NoteCard({ note, onUpdate, onDelete, onEdit, isSelected,
       
       <div className="flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
         <button onClick={toggleArchive} className="text-xs font-medium text-gray-700 hover:text-gray-900 bg-black/5 px-2 py-1 rounded">
-          {note.isArchived ? 'Unarchive' : 'Archive'}
+          {/* Also updated text toggle to use "archived" */}
+          {note.archived ? 'Unarchive' : 'Archive'}
         </button>
         <button onClick={handleDelete} className="text-xs font-medium text-red-600 hover:text-red-800 bg-red-50 px-2 py-1 rounded">
           Delete

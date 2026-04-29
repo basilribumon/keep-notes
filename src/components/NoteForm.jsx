@@ -8,17 +8,32 @@ export default function NoteForm({ onSave }) {
   const [color, setColor] = useState('bg-white');
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const result = onSave({ title, content, color });
     
-    if (result && !result.success) {
-      setError(result.error);
-    } else {
+    // Basic validation
+    if (!title.trim() && !content.trim()) {
+      setError('Note cannot be empty');
+      return;
+    }
+
+    try {
+      // onSave is now the async createNote function from Context
+      await onSave({ 
+        title: title.trim(), 
+        content: content.trim(), 
+        color,
+        tags: [], // Added to match the db.json schema requirements
+        isPinned: false
+      });
+      
+      // Reset form fields after successful save
       setTitle('');
       setContent('');
       setColor('bg-white');
       setError('');
+    } catch (err) {
+      setError('An error occurred while saving.');
     }
   };
 
@@ -56,7 +71,7 @@ export default function NoteForm({ onSave }) {
           ))}
         </div>
         <button type="submit" className="px-4 py-2 bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-700 text-sm transition-colors">
-          Add Notes
+          Add Note
         </button>
       </div>
     </form>
